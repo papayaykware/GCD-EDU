@@ -1,0 +1,878 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/papayaykware/GCD-EDU/main/schemas/irda-model.schema.json",
+  "title": "IRDA Model",
+  "description": "Esquema de datos para representar reconstrucciones didácticas y psicocognitivas basadas en evidencias.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_id",
+    "metadata",
+    "context",
+    "evidence_registry",
+    "reconstruction",
+    "validation",
+    "implementation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "context": {
+      "$ref": "#/$defs/context"
+    },
+    "evidence_registry": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      },
+      "minItems": 1
+    },
+    "reconstruction": {
+      "$ref": "#/$defs/reconstruction"
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    },
+    "implementation": {
+      "$ref": "#/$defs/implementation"
+    },
+    "privacy": {
+      "$ref": "#/$defs/privacy"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Extensiones específicas de dominio; no deben alterar los campos nucleares."
+    }
+  },
+  "$defs": {
+    "certainty": {
+      "type": "string",
+      "enum": [
+        "direct_evidence",
+        "strong_inference",
+        "plausible_hypothesis",
+        "undetermined"
+      ]
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": [
+        "student_notes",
+        "worksheet",
+        "exam",
+        "rubric",
+        "teacher_correction",
+        "lesson_observation",
+        "transcript",
+        "audio_description",
+        "video_description",
+        "learning_outcome",
+        "teacher_statement",
+        "other"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "created_at",
+        "status",
+        "discipline",
+        "education_stage"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "evidence_collection",
+            "analysis",
+            "validated",
+            "superseded"
+          ]
+        },
+        "discipline": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "mathematics",
+              "physics",
+              "other"
+            ]
+          },
+          "minItems": 1
+        },
+        "education_stage": {
+          "type": "string",
+          "enum": [
+            "ESO",
+            "Bachillerato",
+            "other"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "default": "0.1.0"
+        },
+        "analyst": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string",
+          "default": "es"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "course_or_level",
+        "scope"
+      ],
+      "properties": {
+        "institution_type": {
+          "type": "string"
+        },
+        "course_or_level": {
+          "type": "string"
+        },
+        "group_profile": {
+          "type": "string"
+        },
+        "unit_or_topic": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time_window": {
+          "type": "string"
+        },
+        "class_duration_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "known_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_type",
+        "description",
+        "reliability",
+        "directness",
+        "date_status"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^E-[A-Za-z0-9._-]+$"
+        },
+        "source_type": {
+          "$ref": "#/$defs/sourceType"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location_or_reference": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "date_status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "approximate",
+            "unknown"
+          ]
+        },
+        "reliability": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unassessed"
+          ]
+        },
+        "directness": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "indirect"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "privacy_class": {
+          "type": "string",
+          "enum": [
+            "public",
+            "anonymized",
+            "restricted"
+          ],
+          "default": "anonymized"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "statement",
+        "claim_type",
+        "certainty",
+        "evidence_ids",
+        "alternatives"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_type": {
+          "type": "string",
+          "enum": [
+            "observation",
+            "inference",
+            "hypothesis",
+            "design_decision"
+          ]
+        },
+        "certainty": {
+          "$ref": "#/$defs/certainty"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "falsification_test": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "concept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id",
+        "label"
+      ],
+      "properties": {
+        "concept_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string"
+        },
+        "prerequisite_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "introduced_at": {
+          "type": "string"
+        },
+        "formalization_level": {
+          "type": "string",
+          "enum": [
+            "concrete",
+            "representational",
+            "symbolic",
+            "formal",
+            "unknown"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase_id",
+        "name",
+        "purpose",
+        "activities"
+      ],
+      "properties": {
+        "phase_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "teacher_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "learner_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "entry_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exit_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "duration_minutes_estimate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "decisionRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "if",
+        "then",
+        "rationale",
+        "certainty",
+        "evidence_ids"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "if": {
+          "type": "string"
+        },
+        "then": {
+          "type": "string"
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "check_with": {
+          "type": "string"
+        },
+        "certainty": {
+          "$ref": "#/$defs/certainty"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "human_review_required": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "reconstruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executive_summary",
+        "dimensions",
+        "claims",
+        "concept_graph",
+        "instructional_sequences",
+        "cognitive_processes",
+        "design_principles",
+        "decision_rules",
+        "assessment_model"
+      ],
+      "properties": {
+        "executive_summary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dimension",
+              "findings",
+              "claim_ids"
+            ],
+            "properties": {
+              "dimension": {
+                "type": "string",
+                "enum": [
+                  "curriculum_sequencing",
+                  "cognitive_load",
+                  "learning_model",
+                  "error_and_difficulty",
+                  "teacher_learner_roles",
+                  "assessment",
+                  "affective_motivational",
+                  "discipline_specific"
+                ]
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "claim_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "missing_information": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "concept_graph": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/concept"
+          }
+        },
+        "instructional_sequences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sequence_id",
+              "name",
+              "phases"
+            ],
+            "properties": {
+              "sequence_id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "context": {
+                "type": "string"
+              },
+              "phases": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/phase"
+                },
+                "minItems": 1
+              },
+              "recurrence": {
+                "type": "string",
+                "enum": [
+                  "single_occurrence",
+                  "recurrent",
+                  "unknown"
+                ]
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "cognitive_processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "process",
+              "status",
+              "mechanism",
+              "certainty",
+              "evidence_ids"
+            ],
+            "properties": {
+              "process": {
+                "type": "string",
+                "enum": [
+                  "attention",
+                  "prior_knowledge_activation",
+                  "encoding",
+                  "schema_formation",
+                  "retrieval",
+                  "consolidation",
+                  "automatization",
+                  "error_detection",
+                  "metacognition",
+                  "self_regulation",
+                  "transfer",
+                  "generalization",
+                  "other"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "observed_instructional_support",
+                  "inferred_cognitive_process",
+                  "not_evidenced",
+                  "contradictory_evidence"
+                ]
+              },
+              "mechanism": {
+                "type": "string"
+              },
+              "certainty": {
+                "$ref": "#/$defs/certainty"
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "alternative_explanations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "design_principles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "decision_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decisionRule"
+          }
+        },
+        "assessment_model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment_types",
+            "assessed_capabilities",
+            "alignment_analysis"
+          ],
+          "properties": {
+            "assessment_types": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assessed_capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "alignment_analysis": {
+              "type": "string"
+            },
+            "evidence_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "contradictions",
+        "alternative_explanations",
+        "falsification_tests",
+        "open_questions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "partial",
+            "cross_checked",
+            "externally_reviewed"
+          ]
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternative_explanations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "falsification_tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "additional_evidence_needed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fidelity_guide",
+        "fidelity_requirements",
+        "adaptable_elements",
+        "implementation_constraints"
+      ],
+      "properties": {
+        "fidelity_guide": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fidelity_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "requirement_id",
+              "type",
+              "description",
+              "verification"
+            ],
+            "properties": {
+              "requirement_id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "structural",
+                  "functional",
+                  "contextual"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "verification": {
+                "type": "string"
+              },
+              "criticality": {
+                "type": "string",
+                "enum": [
+                  "essential",
+                  "important",
+                  "optional"
+                ]
+              }
+            }
+          }
+        },
+        "adaptable_elements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "implementation_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "session_templates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "known_failure_modes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contains_personal_data": {
+          "type": "boolean",
+          "default": false
+        },
+        "anonymization_applied": {
+          "type": "boolean",
+          "default": true
+        },
+        "consent_or_authorization_status": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "confirmed",
+            "pending",
+            "unknown"
+          ]
+        },
+        "retention_policy": {
+          "type": "string"
+        },
+        "access_restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
