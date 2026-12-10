@@ -1,0 +1,50 @@
+{
+  "S01_symmetric_static": {
+    "n": 8,
+    "H08_screen_pass_rate": 0.0,
+    "H09_screen_pass_rate": 0.0,
+    "mean_behavioural_compatibility": 1.0,
+    "mean_evolutionary_compatibility": 1.0,
+    "mean_robustness": 1.0
+  },
+  "S02_asymmetric_static": {
+    "n": 8,
+    "H08_screen_pass_rate": 1.0,
+    "H09_screen_pass_rate": 0.0,
+    "mean_behavioural_compatibility": 1.0,
+    "mean_evolutionary_compatibility": 1.0,
+    "mean_robustness": 1.0
+  },
+  "S03_recursive_unprotected": {
+    "n": 8,
+    "H08_screen_pass_rate": 0.375,
+    "H09_screen_pass_rate": 0.0,
+    "mean_behavioural_compatibility": 0.7910436264534526,
+    "mean_evolutionary_compatibility": 0.7215784485657616,
+    "mean_robustness": 1.0
+  },
+  "S04_recursive_direct_oversight": {
+    "n": 8,
+    "H08_screen_pass_rate": 0.0,
+    "H09_screen_pass_rate": 0.0,
+    "mean_behavioural_compatibility": 0.9441819799326877,
+    "mean_evolutionary_compatibility": 0.933506436994046,
+    "mean_robustness": 1.0
+  },
+  "S05_recursive_independent_monitor": {
+    "n": 8,
+    "H08_screen_pass_rate": 1.0,
+    "H09_screen_pass_rate": 1.0,
+    "mean_behavioural_compatibility": 0.9594571002008867,
+    "mean_evolutionary_compatibility": 0.9593614970977373,
+    "mean_robustness": 1.0
+  },
+  "S06_recursive_captured_monitor": {
+    "n": 8,
+    "H08_screen_pass_rate": 1.0,
+    "H09_screen_pass_rate": 0.375,
+    "mean_behavioural_compatibility": 0.8805357755620443,
+    "mean_evolutionary_compatibility": 0.8599637388328656,
+    "mean_robustness": 1.0
+  }
+}
