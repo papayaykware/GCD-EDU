@@ -792,3 +792,18 @@ La prioridad del proyecto no es maximizar la complejidad del agente, sino establ
   <em>Una arquitectura abierta a la revisión, guiada por evidencia y diseñada para evolucionar mediante resultados reproducibles.</em>
 </p>
 
+
+
+---
+
+## TAE-Learning v0.1 — Aprendizaje mediante excepciones
+
+Se incorpora un prototipo experimental para distinguir novedad, sorpresa, error y excepción significativa; recomendar contraste, reconstrucción y recuperación; y registrar cambios conceptuales con aprobación docente.
+
+- Especificación: [docs/TAE-Learning-v0.1.md](docs/TAE-Learning-v0.1.md)
+- Motor: [src/gcd_edu/tae_learning.py](src/gcd_edu/tae_learning.py)
+- Contrato de datos: [schemas/tae-learning.schema.json](schemas/tae-learning.schema.json)
+- Prueba de concepto: [examples/tae_learning_demo.py](examples/tae_learning_demo.py)
+- Pruebas: [tests/test_tae_learning.py](tests/test_tae_learning.py)
+
+**Estado:** prototipo no validado con alumnado. Las puntuaciones y umbrales son heurísticos; cualquier reconfiguración conceptual requiere aprobación docente. El módulo no diagnostica ni mide estados neuronales.
