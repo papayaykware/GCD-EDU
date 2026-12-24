@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/papayaykware/GCD-EDU/main/schemas/tae-learning.schema.json",
+  "title": "GCD-EDU TAE-Learning event",
+  "description": "Auditable event contract for exception assessment and teacher-approved conceptual reconfiguration. Scores are operational heuristics, not psychometric measurements.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["module", "version", "states", "memory"],
+  "properties": {
+    "module": {"const": "GCD-EDU-TAE-Learning"},
+    "version": {"const": "0.1.0"},
+    "states": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/learnerState"}
+    },
+    "memory": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/memoryEvent"}
+    }
+  },
+  "$defs": {
+    "learnerState": {
+      "type": "object",
+      "required": ["concept_id", "current_rule", "confidence", "evidence_count", "successful_retrievals", "transfer_successes", "unresolved_misconceptions", "last_updated"],
+      "properties": {
+        "concept_id": {"type": "string", "minLength": 1},
+        "current_rule": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_count": {"type": "integer", "minimum": 0},
+        "successful_retrievals": {"type": "integer", "minimum": 0},
+        "transfer_successes": {"type": "integer", "minimum": 0},
+        "unresolved_misconceptions": {"type": "array", "items": {"type": "string"}},
+        "last_updated": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "memoryEvent": {
+      "type": "object",
+      "required": ["concept_id", "signal", "action", "rationale", "before_rule", "after_rule", "timestamp", "outcome", "evidence_note"],
+      "properties": {
+        "concept_id": {"type": "string"},
+        "signal": {"enum": ["novelty", "surprise", "error", "significant_exception", "reconfiguration", "delayed_check"]},
+        "action": {"enum": ["clarify", "contrast", "reconstruct", "retrieve", "transfer", "consolidate", "human_review"]},
+        "rationale": {"type": "string"},
+        "before_rule": {"type": "string"},
+        "after_rule": {"type": "string"},
+        "timestamp": {"type": "string", "format": "date-time"},
+        "outcome": {"type": "string"},
+        "evidence_note": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}
