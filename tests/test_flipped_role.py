@@ -36,8 +36,8 @@ def test_assessment_rejects_boolean_score():
 
 def test_mean_and_percentage_are_descriptive():
     assessment = make_assessment(retrieval=4, comprehension=2)
-    assert assessment.mean_score == 3.2
-    assert assessment.percentage_score == 80.0
+    assert assessment.mean_score == 3.0
+    assert assessment.percentage_score == 75.0
 
 
 def test_profile_requires_transfer_and_minimum_dimensions():
